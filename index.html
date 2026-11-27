@@ -343,7 +343,7 @@ function ttsSpeakIndex(i){
   u.onerror=function(){ TTS.playing=false; var b=document.getElementById('playBtn'); if(b) b.textContent='▶'; updateWarn(); };
   TTS.playing=true;
   document.getElementById('playBtn').textContent='■';
-  speechSynthesis.speak(u);
+  setTimeout(function(){ if(TTS.playing) speechSynthesis.speak(u); }, 40);
 }
 
 /* ---------------- 状态 ---------------- */
